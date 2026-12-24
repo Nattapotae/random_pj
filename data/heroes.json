@@ -6,28 +6,32 @@
       "roles": [
         "Assassin",
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/fb8a12b0dccdaee733cb0df7479245a4538231199.jpeg"
     },
     {
       "name": "Aleister",
       "slug": "aleister",
       "roles": [
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/865b1b90b0a5c0c961bf6e56beb47e2b368550319.jpg"
     },
     {
       "name": "Alice",
       "slug": "alice",
       "roles": [
         "Support"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301180.png"
     },
     {
       "name": "Allain",
       "slug": "allain",
       "roles": [
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/0c8dc05e988fbd87b5d30b368b8008ec.jpg"
     },
     {
       "name": "Amily",
@@ -35,7 +39,8 @@
       "roles": [
         "Fighter",
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301930.png"
     },
     {
       "name": "Annette",
@@ -43,14 +48,16 @@
       "roles": [
         "Support",
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/305190.png"
     },
     {
       "name": "Aoi",
       "slug": "aoi",
       "roles": [
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/210fedabab9858d9a86a36a0e22fd0c2911013802.jpeg"
     },
     {
       "name": "Arduin",
@@ -58,21 +65,24 @@
       "roles": [
         "Fighter",
         "Tank"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301260.png"
     },
     {
       "name": "Arum",
       "slug": "arum",
       "roles": [
         "Tank"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301870.png"
     },
     {
       "name": "Astrid",
       "slug": "astrid",
       "roles": [
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/305020.png"
     },
     {
       "name": "Ata",
@@ -80,28 +90,32 @@
       "roles": [
         "Tank",
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/bc077a5ecf509b309fc06fbbae34d4a7.jpg"
     },
     {
       "name": "Aya",
       "slug": "aya",
       "roles": [
         "Support"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/d7eb3abf05ebf7c588efcd1c4426b6ea928761324.jpg"
     },
     {
       "name": "Azzen'Ka",
       "slug": "azzenka",
       "roles": [
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301270.png"
     },
     {
       "name": "Baldum",
       "slug": "baldum",
       "roles": [
         "Tank"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/305050.png"
     },
     {
       "name": "Bright",
@@ -109,28 +123,32 @@
       "roles": [
         "Assassin",
         "Marksman"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/1df9f95f158eb4bf8e3b86bc1a852220.jpg"
     },
     {
       "name": "Butterfly",
       "slug": "butterfly",
       "roles": [
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/953686dacc7e2900a7c3e557f9a289a0804234356.jpeg"
     },
     {
       "name": "Capheny",
       "slug": "capheny",
       "roles": [
         "Marksman"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/305240.png"
     },
     {
       "name": "Celica",
       "slug": "celica",
       "roles": [
         "Marksman"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/977f2da94839af7212b8071b2d4e25aa.jpg"
     },
     {
       "name": "Chaugnar",
@@ -138,7 +156,8 @@
       "roles": [
         "Support",
         "Tank"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301130.png"
     },
     {
       "name": "Cresht",
@@ -146,14 +165,16 @@
       "roles": [
         "Tank",
         "Support"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301710.png"
     },
     {
       "name": "D'Arcy",
       "slug": "darcy",
       "roles": [
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/305230.png"
     },
     {
       "name": "Dextra",
@@ -161,28 +182,32 @@
       "roles": [
         "Fighter",
         "Tank"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/ecefc7e37ee6ebd911f20cb85e3cf114.jpg"
     },
     {
       "name": "Diao chan",
       "slug": "diao-chan",
       "roles": [
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/2739ce8e4cba10bbbf586d9305c0bc6d278501387.png"
     },
     {
       "name": "Dirak",
       "slug": "dirak",
       "roles": [
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/5a0aa13473e99882dd2bc386e65a757a.jpg"
     },
     {
       "name": "Eland'orr",
       "slug": "elandorr",
       "roles": [
         "Marksman"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/44644fdbed6c3d262d8d99d72fc88abd.jpg"
     },
     {
       "name": "Elsu",
@@ -190,28 +215,32 @@
       "roles": [
         "Marksman",
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301960.png"
     },
     {
       "name": "Enzo",
       "slug": "enzo",
       "roles": [
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/52082f355647d254c4b45a6eab022ef0194524062.jpeg"
     },
     {
       "name": "Errol",
       "slug": "errol",
       "roles": [
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/9533ebf490c391b2db65bf079b4bf749.jpg"
     },
     {
       "name": "Fennik",
       "slug": "fennik",
       "roles": [
         "Marksman"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301730.png"
     },
     {
       "name": "Florentino",
@@ -219,7 +248,8 @@
       "roles": [
         "Fighter",
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/305210.png"
     },
     {
       "name": "Gildur",
@@ -227,7 +257,8 @@
       "roles": [
         "Mage",
         "Tank"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301080.png"
     },
     {
       "name": "Grakk",
@@ -235,56 +266,64 @@
       "roles": [
         "Tank",
         "Support"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301750.png"
     },
     {
       "name": "Hayate",
       "slug": "hayate",
       "roles": [
         "Marksman"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301320.png"
     },
     {
       "name": "IGGY",
       "slug": "iggy",
       "roles": [
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/76c762a4ceee074fe4459a483350dbe4258081001.jpeg"
     },
     {
       "name": "Ignis",
       "slug": "ignis",
       "roles": [
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301240.png"
     },
     {
       "name": "Illumia",
       "slug": "ilumia",
       "roles": [
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301360.png"
     },
     {
       "name": "Ishar",
       "slug": "ishar",
       "roles": [
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/38234f18a68b8d881c3c40824e10482a.jpg"
     },
     {
       "name": "Jinna",
       "slug": "jinna",
       "roles": [
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301150.png"
     },
     {
       "name": "Kahlii",
       "slug": "kahlii",
       "roles": [
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301100.png"
     },
     {
       "name": "Keera",
@@ -292,14 +331,16 @@
       "roles": [
         "Assassin",
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/4c631eb81c40729aa258cc00774b2792.jpg"
     },
     {
       "name": "Kil'Groth",
       "slug": "kilgroth",
       "roles": [
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301390.png"
     },
     {
       "name": "Kriknak",
@@ -307,21 +348,24 @@
       "roles": [
         "Assassin",
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301620.png"
     },
     {
       "name": "Krixi",
       "slug": "krixi",
       "roles": [
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301060.png"
     },
     {
       "name": "Krizzix",
       "slug": "krizzix",
       "roles": [
         "Support"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/c416277e6010025f3ad1b3a585291367.png"
     },
     {
       "name": "Lauriel",
@@ -329,14 +373,16 @@
       "roles": [
         "Mage",
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301410.png"
     },
     {
       "name": "Laville",
       "slug": "laville",
       "roles": [
         "Marksman"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/c3e8a62d08efa403fe9749696b6bdafe.jpg"
     },
     {
       "name": "Liliana",
@@ -344,28 +390,32 @@
       "roles": [
         "Mage",
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/305100.png"
     },
     {
       "name": "Lindis",
       "slug": "lindis",
       "roles": [
         "Marksman"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301770.png"
     },
     {
       "name": "Lorion",
       "slug": "lorion",
       "roles": [
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/8bfeffe5e464f8862217c7305dbc52fe.jpg"
     },
     {
       "name": "Lu Bu",
       "slug": "lu-bu",
       "roles": [
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301280.png"
     },
     {
       "name": "Lumburr",
@@ -373,7 +423,8 @@
       "roles": [
         "Support",
         "Tank"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301680.png"
     },
     {
       "name": "Maloch",
@@ -381,7 +432,8 @@
       "roles": [
         "Fighter",
         "Tank"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301230.png"
     },
     {
       "name": "Marja",
@@ -389,7 +441,8 @@
       "roles": [
         "Mage",
         "Tank"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301210.png"
     },
     {
       "name": "Max",
@@ -397,7 +450,8 @@
       "roles": [
         "Fighter",
         "Tank"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301800.png"
     },
     {
       "name": "Mganga",
@@ -405,21 +459,24 @@
       "roles": [
         "Mage",
         "Support"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301190.png"
     },
     {
       "name": "Mina",
       "slug": "mina",
       "roles": [
         "Tank"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301200.png"
     },
     {
       "name": "Moren",
       "slug": "moren",
       "roles": [
         "Marksman"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301700.png"
     },
     {
       "name": "Mortos",
@@ -427,7 +484,8 @@
       "roles": [
         "Fighter",
         "Tank"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/14775da68e9b3427a5626cf04d9448bc688675385.jpg"
     },
     {
       "name": "Murad",
@@ -435,7 +493,8 @@
       "roles": [
         "Assassin",
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301310.png"
     },
     {
       "name": "Nakroth",
@@ -443,14 +502,16 @@
       "roles": [
         "Assassin",
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/0b1620c324e7800851b412a9439a689b122140483.jpeg"
     },
     {
       "name": "Natalya",
       "slug": "natalya",
       "roles": [
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301420.png"
     },
     {
       "name": "Omega",
@@ -458,14 +519,16 @@
       "roles": [
         "Tank",
         "Support"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301140.png"
     },
     {
       "name": "Omen",
       "slug": "omen",
       "roles": [
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/74fee9655c49277cd28834c189574987.png"
     },
     {
       "name": "Ormarr",
@@ -473,7 +536,8 @@
       "roles": [
         "Tank",
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301170.png"
     },
     {
       "name": "Paine",
@@ -481,14 +545,16 @@
       "roles": [
         "Assassin",
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/7f56b60892d0215f36f436e0b6d812fa.jpg"
     },
     {
       "name": "Preyta",
       "slug": "preyta",
       "roles": [
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301480.png"
     },
     {
       "name": "Qi",
@@ -496,14 +562,16 @@
       "roles": [
         "Fighter",
         "Tank"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/305280.png"
     },
     {
       "name": "Quillen",
       "slug": "quillen",
       "roles": [
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/305180.png"
     },
     {
       "name": "Raz",
@@ -511,7 +579,8 @@
       "roles": [
         "Mage",
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301570.png"
     },
     {
       "name": "Riktor",
@@ -519,14 +588,16 @@
       "roles": [
         "Fighter",
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/305150.png"
     },
     {
       "name": "Rouie",
       "slug": "rouie",
       "roles": [
         "Support"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/caea84b1bebac1a0f5f0b1d0c717c5ad.jpg"
     },
     {
       "name": "Rourke",
@@ -534,7 +605,8 @@
       "roles": [
         "Fighter",
         "Marksman"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/305120.png"
     },
     {
       "name": "Roxie",
@@ -542,7 +614,8 @@
       "roles": [
         "Tank",
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/9d7b3043e93366865d62465b9a310f92580957575.jpg"
     },
     {
       "name": "Ryoma",
@@ -550,7 +623,8 @@
       "roles": [
         "Fighter",
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301630.png"
     },
     {
       "name": "Sephera",
@@ -558,7 +632,8 @@
       "roles": [
         "Mage",
         "Support"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/305270.png"
     },
     {
       "name": "Sinestrea",
@@ -566,7 +641,8 @@
       "roles": [
         "Assassin",
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/d40b1c67247e69e1b2fd63ed44d9d7cd.jpg"
     },
     {
       "name": "Skud",
@@ -574,14 +650,16 @@
       "roles": [
         "Fighter",
         "Tank"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301340.png"
     },
     {
       "name": "Slimz",
       "slug": "slimz",
       "roles": [
         "Marksman"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301690.png"
     },
     {
       "name": "Super man",
@@ -589,7 +667,8 @@
       "roles": [
         "Fighter",
         "Tank"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301400.png"
     },
     {
       "name": "Taara",
@@ -597,14 +676,16 @@
       "roles": [
         "Tank",
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301440.png"
     },
     {
       "name": "Tachi",
       "slug": "tachi",
       "roles": [
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/e6a658b1e3485aba22fd6e401700b4d0722633259.png"
     },
     {
       "name": "TeeMee",
@@ -612,21 +693,24 @@
       "roles": [
         "Support",
         "Tank"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301860.png"
     },
     {
       "name": "Teeri",
       "slug": "teeri",
       "roles": [
         "Marksman"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/9e694302eee95cda70d5d7878f29859f604290561.jpg"
     },
     {
       "name": "Tel'Annas",
       "slug": "telannas",
       "roles": [
         "Marksman"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/316aedd067a6891ec9262c4791048c4e002690156.jpg"
     },
     {
       "name": "Thane",
@@ -634,7 +718,8 @@
       "roles": [
         "Tank",
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301350.png"
     },
     {
       "name": "The Flash",
@@ -642,14 +727,16 @@
       "roles": [
         "Mage",
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/305070.png"
     },
     {
       "name": "Thorne",
       "slug": "thorne",
       "roles": [
         "Marksman"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/177b5dc323de1f131104bc3a61a30dc5.jpg"
     },
     {
       "name": "Toro",
@@ -657,28 +744,32 @@
       "roles": [
         "Tank",
         "Support"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301050.png"
     },
     {
       "name": "Tulen",
       "slug": "tulen",
       "roles": [
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301900.png"
     },
     {
       "name": "Valhein",
       "slug": "valhein",
       "roles": [
         "Marksman"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301330.png"
     },
     {
       "name": "Veera",
       "slug": "veera",
       "roles": [
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/4596bab5ebaf35a3023239179b889122653464512.jpg"
     },
     {
       "name": "Veres",
@@ -686,21 +777,24 @@
       "roles": [
         "Fighter",
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/305200.png"
     },
     {
       "name": "Violet",
       "slug": "violet",
       "roles": [
         "Marksman"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/8c6c8393bd8e9b873eeb2028cc5ff239784341618.png"
     },
     {
       "name": "Volkath",
       "slug": "volkath",
       "roles": [
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/0226a3b59534f7e097b31faf55719ffc.jpg"
     },
     {
       "name": "Wiro",
@@ -708,21 +802,24 @@
       "roles": [
         "Tank",
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301940.png"
     },
     {
       "name": "Wisp",
       "slug": "wisp",
       "roles": [
         "Marksman"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/305080.png"
     },
     {
       "name": "Wonder Woman",
       "slug": "wonder-woman",
       "roles": [
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/305040.png"
     },
     {
       "name": "WuKong",
@@ -730,7 +827,8 @@
       "roles": [
         "Assassin",
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/8e1736836bc737a5a9495cec55c1d64d.jpg"
     },
     {
       "name": "Xeniel",
@@ -738,7 +836,8 @@
       "roles": [
         "Tank",
         "Support"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301490.png"
     },
     {
       "name": "Y'bneth",
@@ -746,14 +845,16 @@
       "roles": [
         "Tank",
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/305090.png"
     },
     {
       "name": "Yan",
       "slug": "yan",
       "roles": [
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/e30adc9818a781b682c88a97ff830e00605372736.jpg"
     },
     {
       "name": "Yena",
@@ -761,28 +862,32 @@
       "roles": [
         "Fighter",
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/5c5c460fe14e67f351782aa133fbb1d5432803963.jpeg"
     },
     {
       "name": "Yorn",
       "slug": "yorn",
       "roles": [
         "Marksman"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301120.png"
     },
     {
       "name": "Yue",
       "slug": "yue",
       "roles": [
         "Mage"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/215047bd2e8615e7ca6758d94e65b053913347022.jpg"
     },
     {
       "name": "Zanis",
       "slug": "zanis",
       "roles": [
         "Fighter"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301290.png"
     },
     {
       "name": "Zata",
@@ -790,7 +895,8 @@
       "roles": [
         "Mage",
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/e6cdecc7664a50ccc8bdef6172479882.jpg"
     },
     {
       "name": "Zephys",
@@ -798,7 +904,8 @@
       "roles": [
         "Fighter",
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/a19d433210391d6be2774f3fa5a7cd21087807594.jpg"
     },
     {
       "name": "Zill",
@@ -806,7 +913,8 @@
       "roles": [
         "Mage",
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/301460.png"
     },
     {
       "name": "Zip",
@@ -814,7 +922,8 @@
       "roles": [
         "Support",
         "Tank"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/webth/cdn/gth/rov/non-events/official/5248fb3ed974b26ee5a0548f4a4c7bdb604470912.jpeg"
     },
     {
       "name": "Zuka",
@@ -822,9 +931,10 @@
       "roles": [
         "Fighter",
         "Assassin"
-      ]
+      ],
+      "image": "https://cdn-webth.garenanow.com/mgames/kgcenter/th/Art_Resources/UI/Dynamic/Icon/305030.png"
     }
   ],
   "source": "https://www.rov.in.th/hero",
-  "fetchedAt": "2026-12-24T09:44:41.740Z"
+  "fetchedAt": "2026-12-24T09:54:10.673Z"
 }

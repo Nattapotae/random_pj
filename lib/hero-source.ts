@@ -13,7 +13,10 @@ export function parseHeroSource(html: string): Hero[] {
       const roles = item.roles.map((role: unknown) => role === "Carry" ? "Marksman" : role)
         .filter((role: unknown): role is Role => ROLES.includes(role as Role));
       if (typeof item.name === "string" && typeof item.slug === "string" && roles.length) {
-        heroes.set(item.slug, { name: item.name, slug: item.slug, roles });
+        const imageUrl = new URL(item.image, HERO_SOURCE);
+        const image = imageUrl.protocol === "https:" && imageUrl.hostname === "cdn-webth.garenanow.com"
+          ? imageUrl.href : undefined;
+        heroes.set(item.slug, { name: item.name, slug: item.slug, roles, image });
       }
     }
   }

@@ -1,7 +1,7 @@
 export const ROLES = ["Tank", "Fighter", "Marksman", "Mage", "Assassin", "Support"] as const;
 export type Role = (typeof ROLES)[number];
 export type Team = "A" | "B";
-export type Hero = { name: string; slug: string; roles: Role[] };
+export type Hero = { name: string; slug: string; roles: Role[]; image?: string };
 export type Player = { name: string; team?: Team; role?: Role; hero?: Hero; isReserve?: boolean };
 export type Preferences = Record<string, Role[]>;
 export const TEAM_SIZE = 5;

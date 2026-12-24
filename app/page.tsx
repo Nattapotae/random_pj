@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import snapshot from "@/data/heroes.json";
+import { HeroPortrait } from "@/app/components/hero-portrait";
+import { readSavedRoster, ROSTER_STORAGE_KEY } from "@/lib/saved-roster";
 import { ROLES, assignHeroes, assignRoles, parseNames, preserveTeams, splitTeams, type Hero, type Player, type Preferences, type Role, type Team } from "@/lib/randomizer";
 
 const ROLE_LABEL: Record<Role, string> = { Tank: "🛡️ Tank", Fighter: "⚔️ Fighter", Marksman: "🏹 Marksman", Mage: "🧙 Mage", Assassin: "🗡️ Assassin", Support: "💚 Support" };
@@ -20,6 +22,8 @@ export default function RandomTeamsPage() {
   const [loadingHeroes, setLoadingHeroes] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [rosterLoaded, setRosterLoaded] = useState(false);
+  const [storageStatus, setStorageStatus] = useState("กำลังโหลดรายชื่อที่บันทึกไว้…");
   const names = useMemo(() => parseNames(input), [input]);
   const duplicateTeamNames = splitInput
     ? parseNames(teamInputs.B).filter((name) => parseNames(teamInputs.A).some((other) => other.toLowerCase() === name.toLowerCase()))
@@ -72,6 +76,39 @@ export default function RandomTeamsPage() {
     void loadHeroes(controller.signal);
     return () => controller.abort();
   }, []);
+
+  useEffect(() => {
+    function restoreRoster() {
+      try {
+        const raw = localStorage.getItem(ROSTER_STORAGE_KEY);
+        if (raw) {
+          const saved = readSavedRoster(raw);
+          setInput(saved.input);
+          setSplitInput(saved.splitInput);
+          setTeamInputs(saved.teamInputs);
+          setMarks(saved.marks);
+          setPreferences(saved.preferences);
+        }
+      } catch {
+        setStorageStatus("อ่านข้อมูลที่บันทึกไม่ได้ คุณยังกรอกรายชื่อและสุ่มได้ตามปกติ");
+      }
+      setRosterLoaded(true);
+    }
+    restoreRoster();
+  }, []);
+
+  useEffect(() => {
+    if (!rosterLoaded) return;
+    function saveRoster() {
+      try {
+        localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify({ input, splitInput, teamInputs, marks, preferences }));
+        setStorageStatus("บันทึกรายชื่อและการตั้งค่าใน browser นี้อัตโนมัติแล้ว");
+      } catch {
+        setStorageStatus("browser ไม่อนุญาตให้บันทึก หรือพื้นที่เต็ม รายชื่ออาจไม่อยู่เมื่อเปิดครั้งถัดไป");
+      }
+    }
+    saveRoster();
+  }, [rosterLoaded, input, splitInput, teamInputs, marks, preferences]);
 
   function updateInput(value: string) {
     const remaining = new Set(parseNames(value));
@@ -148,7 +185,7 @@ export default function RandomTeamsPage() {
           <h1 className="text-3xl font-semibold tracking-tight">สุ่มทีม ตำแหน่ง และฮีโร่</h1>
           <p className="text-slate-600">มากับทีมเดิมก็เล่นได้ — mark ทีมไว้ แล้วสุ่มเฉพาะตำแหน่งหรือเฉพาะตัว</p>
         </header>
-        <div className="grid items-start gap-6 lg:grid-cols-2">
+        <fieldset disabled={!rosterLoaded} className="grid min-w-0 items-start gap-6 lg:grid-cols-2">
           <div className="space-y-6">
             <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
@@ -158,6 +195,7 @@ export default function RandomTeamsPage() {
                   <button className={button} onClick={() => { updateInput(""); setTeamInputs({ A: "", B: "" }); setPreferences({}); setMarks({}); }}>เคลียร์</button>
                 </div>
               </div>
+              <p role="status" className="mb-3 text-xs text-slate-500">{storageStatus}</p>
               {splitInput ? <>
                 <p className="mb-3 text-sm text-slate-600">ใส่ชื่อ 1 คน ต่อ 1 บรรทัดในช่องทีมที่ต้องการ ระบบ mark ทีมให้อัตโนมัติ</p>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -220,12 +258,19 @@ export default function RandomTeamsPage() {
                   if (!members.length) return null;
                   return <div key={team || "unassigned"} className={`rounded-xl border p-4 ${team === "A" ? "border-emerald-200 bg-emerald-50" : team === "B" ? "border-indigo-200 bg-indigo-50" : "border-slate-200 bg-slate-50"}`}>
                     <h3 className="mb-3 font-semibold">{team ? `ทีม ${team}` : "ยังไม่กำหนดทีม"} <span className="text-xs font-normal text-slate-500">{members.length} คน</span></h3>
-                    <div className="space-y-2">{members.map((player) => <div key={player.name} className="rounded-xl bg-white p-3">
+                    <div className="space-y-3">{members.map((player) => <div key={player.name} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="break-all text-sm font-medium">{player.name} {marks[player.name] && <span className="text-xs text-slate-400">• ล็อกทีม</span>}</span>
+                        <div className="min-w-0 flex-1">
+                          <span className="mb-1 block text-xs font-medium text-slate-500">ผู้เล่น</span>
+                          <h4 className="break-words text-xl font-bold leading-snug text-slate-950 sm:text-2xl">{player.name}</h4>
+                          {marks[player.name] && <span className="mt-1 block text-xs font-normal text-slate-500">ล็อกทีม {marks[player.name]}</span>}
+                        </div>
                         {player.isReserve ? <span className="rounded-full bg-amber-50 px-2 py-1 text-xs text-amber-700">สำรอง</span> : player.role && <span className="rounded-full bg-slate-100 px-2 py-1 text-xs">{ROLE_LABEL[player.role]}</span>}
                       </div>
-                      {player.hero && !player.isReserve && <a href={`https://www.rov.in.th/hero/${encodeURIComponent(player.hero.slug)}`} target="_blank" rel="noreferrer" className="mt-2 block text-sm font-semibold text-emerald-700 hover:underline">{player.hero.name} <span className="text-xs font-normal text-slate-500">{player.hero.roles.join(" / ")} ↗</span></a>}
+                      {player.hero && !player.isReserve && <a href={`https://www.rov.in.th/hero/${encodeURIComponent(player.hero.slug)}`} target="_blank" rel="noreferrer" className="mt-3 flex items-center gap-3 rounded-xl bg-slate-50 p-3 text-sm font-semibold text-emerald-700 hover:underline">
+                        <HeroPortrait hero={player.hero} />
+                        <span className="min-w-0 break-words"><span className="mb-1 block text-xs font-normal text-slate-500">ฮีโร่ที่ได้</span>{player.hero.name}<span className="mt-1 block text-xs font-normal text-slate-500">{player.hero.roles.join(" / ")} ↗</span></span>
+                      </a>}
                       {player.role && preferences[player.name]?.length > 0 && !preferences[player.name].includes(player.role) && <p className="mt-1 text-xs text-amber-700">ตำแหน่งที่เลือกชนกัน จึงจัดตำแหน่งว่างให้</p>}
                     </div>)}</div>
                   </div>;
@@ -250,7 +295,7 @@ export default function RandomTeamsPage() {
               </ul>
             </aside>
           </div>
-        </div>
+        </fieldset>
       </div>
     </main>
   );
