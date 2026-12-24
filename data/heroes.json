@@ -1,0 +1,830 @@
+{
+  "heroes": [
+    {
+      "name": "Airi",
+      "slug": "airi",
+      "roles": [
+        "Assassin",
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Aleister",
+      "slug": "aleister",
+      "roles": [
+        "Mage"
+      ]
+    },
+    {
+      "name": "Alice",
+      "slug": "alice",
+      "roles": [
+        "Support"
+      ]
+    },
+    {
+      "name": "Allain",
+      "slug": "allain",
+      "roles": [
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Amily",
+      "slug": "amily",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ]
+    },
+    {
+      "name": "Annette",
+      "slug": "annette",
+      "roles": [
+        "Support",
+        "Mage"
+      ]
+    },
+    {
+      "name": "Aoi",
+      "slug": "aoi",
+      "roles": [
+        "Assassin"
+      ]
+    },
+    {
+      "name": "Arduin",
+      "slug": "arduin",
+      "roles": [
+        "Fighter",
+        "Tank"
+      ]
+    },
+    {
+      "name": "Arum",
+      "slug": "arum",
+      "roles": [
+        "Tank"
+      ]
+    },
+    {
+      "name": "Astrid",
+      "slug": "astrid",
+      "roles": [
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Ata",
+      "slug": "ata",
+      "roles": [
+        "Tank",
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Aya",
+      "slug": "aya",
+      "roles": [
+        "Support"
+      ]
+    },
+    {
+      "name": "Azzen'Ka",
+      "slug": "azzenka",
+      "roles": [
+        "Mage"
+      ]
+    },
+    {
+      "name": "Baldum",
+      "slug": "baldum",
+      "roles": [
+        "Tank"
+      ]
+    },
+    {
+      "name": "Bright",
+      "slug": "bright",
+      "roles": [
+        "Assassin",
+        "Marksman"
+      ]
+    },
+    {
+      "name": "Butterfly",
+      "slug": "butterfly",
+      "roles": [
+        "Assassin"
+      ]
+    },
+    {
+      "name": "Capheny",
+      "slug": "capheny",
+      "roles": [
+        "Marksman"
+      ]
+    },
+    {
+      "name": "Celica",
+      "slug": "celica",
+      "roles": [
+        "Marksman"
+      ]
+    },
+    {
+      "name": "Chaugnar",
+      "slug": "chaugnar",
+      "roles": [
+        "Support",
+        "Tank"
+      ]
+    },
+    {
+      "name": "Cresht",
+      "slug": "cresht",
+      "roles": [
+        "Tank",
+        "Support"
+      ]
+    },
+    {
+      "name": "D'Arcy",
+      "slug": "darcy",
+      "roles": [
+        "Mage"
+      ]
+    },
+    {
+      "name": "Dextra",
+      "slug": "dextra",
+      "roles": [
+        "Fighter",
+        "Tank"
+      ]
+    },
+    {
+      "name": "Diao chan",
+      "slug": "diao-chan",
+      "roles": [
+        "Mage"
+      ]
+    },
+    {
+      "name": "Dirak",
+      "slug": "dirak",
+      "roles": [
+        "Mage"
+      ]
+    },
+    {
+      "name": "Eland'orr",
+      "slug": "elandorr",
+      "roles": [
+        "Marksman"
+      ]
+    },
+    {
+      "name": "Elsu",
+      "slug": "elsu",
+      "roles": [
+        "Marksman",
+        "Assassin"
+      ]
+    },
+    {
+      "name": "Enzo",
+      "slug": "enzo",
+      "roles": [
+        "Assassin"
+      ]
+    },
+    {
+      "name": "Errol",
+      "slug": "errol",
+      "roles": [
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Fennik",
+      "slug": "fennik",
+      "roles": [
+        "Marksman"
+      ]
+    },
+    {
+      "name": "Florentino",
+      "slug": "florentino",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ]
+    },
+    {
+      "name": "Gildur",
+      "slug": "gildur",
+      "roles": [
+        "Mage",
+        "Tank"
+      ]
+    },
+    {
+      "name": "Grakk",
+      "slug": "grakk",
+      "roles": [
+        "Tank",
+        "Support"
+      ]
+    },
+    {
+      "name": "Hayate",
+      "slug": "hayate",
+      "roles": [
+        "Marksman"
+      ]
+    },
+    {
+      "name": "IGGY",
+      "slug": "iggy",
+      "roles": [
+        "Mage"
+      ]
+    },
+    {
+      "name": "Ignis",
+      "slug": "ignis",
+      "roles": [
+        "Mage"
+      ]
+    },
+    {
+      "name": "Illumia",
+      "slug": "ilumia",
+      "roles": [
+        "Mage"
+      ]
+    },
+    {
+      "name": "Ishar",
+      "slug": "ishar",
+      "roles": [
+        "Mage"
+      ]
+    },
+    {
+      "name": "Jinna",
+      "slug": "jinna",
+      "roles": [
+        "Mage"
+      ]
+    },
+    {
+      "name": "Kahlii",
+      "slug": "kahlii",
+      "roles": [
+        "Mage"
+      ]
+    },
+    {
+      "name": "Keera",
+      "slug": "keera",
+      "roles": [
+        "Assassin",
+        "Mage"
+      ]
+    },
+    {
+      "name": "Kil'Groth",
+      "slug": "kilgroth",
+      "roles": [
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Kriknak",
+      "slug": "kriknak",
+      "roles": [
+        "Assassin",
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Krixi",
+      "slug": "krixi",
+      "roles": [
+        "Mage"
+      ]
+    },
+    {
+      "name": "Krizzix",
+      "slug": "krizzix",
+      "roles": [
+        "Support"
+      ]
+    },
+    {
+      "name": "Lauriel",
+      "slug": "lauriel",
+      "roles": [
+        "Mage",
+        "Assassin"
+      ]
+    },
+    {
+      "name": "Laville",
+      "slug": "laville",
+      "roles": [
+        "Marksman"
+      ]
+    },
+    {
+      "name": "Liliana",
+      "slug": "liliana",
+      "roles": [
+        "Mage",
+        "Assassin"
+      ]
+    },
+    {
+      "name": "Lindis",
+      "slug": "lindis",
+      "roles": [
+        "Marksman"
+      ]
+    },
+    {
+      "name": "Lorion",
+      "slug": "lorion",
+      "roles": [
+        "Mage"
+      ]
+    },
+    {
+      "name": "Lu Bu",
+      "slug": "lu-bu",
+      "roles": [
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Lumburr",
+      "slug": "lumburr",
+      "roles": [
+        "Support",
+        "Tank"
+      ]
+    },
+    {
+      "name": "Maloch",
+      "slug": "maloch",
+      "roles": [
+        "Fighter",
+        "Tank"
+      ]
+    },
+    {
+      "name": "Marja",
+      "slug": "marja",
+      "roles": [
+        "Mage",
+        "Tank"
+      ]
+    },
+    {
+      "name": "Max",
+      "slug": "max",
+      "roles": [
+        "Fighter",
+        "Tank"
+      ]
+    },
+    {
+      "name": "Mganga",
+      "slug": "mganga",
+      "roles": [
+        "Mage",
+        "Support"
+      ]
+    },
+    {
+      "name": "Mina",
+      "slug": "mina",
+      "roles": [
+        "Tank"
+      ]
+    },
+    {
+      "name": "Moren",
+      "slug": "moren",
+      "roles": [
+        "Marksman"
+      ]
+    },
+    {
+      "name": "Mortos",
+      "slug": "mortos",
+      "roles": [
+        "Fighter",
+        "Tank"
+      ]
+    },
+    {
+      "name": "Murad",
+      "slug": "murad",
+      "roles": [
+        "Assassin",
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Nakroth",
+      "slug": "nakroth",
+      "roles": [
+        "Assassin",
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Natalya",
+      "slug": "natalya",
+      "roles": [
+        "Mage"
+      ]
+    },
+    {
+      "name": "Omega",
+      "slug": "omega",
+      "roles": [
+        "Tank",
+        "Support"
+      ]
+    },
+    {
+      "name": "Omen",
+      "slug": "omen",
+      "roles": [
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Ormarr",
+      "slug": "ormarr",
+      "roles": [
+        "Tank",
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Paine",
+      "slug": "paine",
+      "roles": [
+        "Assassin",
+        "Mage"
+      ]
+    },
+    {
+      "name": "Preyta",
+      "slug": "preyta",
+      "roles": [
+        "Mage"
+      ]
+    },
+    {
+      "name": "Qi",
+      "slug": "qi",
+      "roles": [
+        "Fighter",
+        "Tank"
+      ]
+    },
+    {
+      "name": "Quillen",
+      "slug": "quillen",
+      "roles": [
+        "Assassin"
+      ]
+    },
+    {
+      "name": "Raz",
+      "slug": "raz",
+      "roles": [
+        "Mage",
+        "Assassin"
+      ]
+    },
+    {
+      "name": "Riktor",
+      "slug": "riktor",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ]
+    },
+    {
+      "name": "Rouie",
+      "slug": "rouie",
+      "roles": [
+        "Support"
+      ]
+    },
+    {
+      "name": "Rourke",
+      "slug": "rourke",
+      "roles": [
+        "Fighter",
+        "Marksman"
+      ]
+    },
+    {
+      "name": "Roxie",
+      "slug": "roxie",
+      "roles": [
+        "Tank",
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Ryoma",
+      "slug": "ryoma",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ]
+    },
+    {
+      "name": "Sephera",
+      "slug": "sephera",
+      "roles": [
+        "Mage",
+        "Support"
+      ]
+    },
+    {
+      "name": "Sinestrea",
+      "slug": "sinestrea",
+      "roles": [
+        "Assassin",
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Skud",
+      "slug": "skud",
+      "roles": [
+        "Fighter",
+        "Tank"
+      ]
+    },
+    {
+      "name": "Slimz",
+      "slug": "slimz",
+      "roles": [
+        "Marksman"
+      ]
+    },
+    {
+      "name": "Super man",
+      "slug": "super-man",
+      "roles": [
+        "Fighter",
+        "Tank"
+      ]
+    },
+    {
+      "name": "Taara",
+      "slug": "taara",
+      "roles": [
+        "Tank",
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Tachi",
+      "slug": "tachi",
+      "roles": [
+        "Fighter"
+      ]
+    },
+    {
+      "name": "TeeMee",
+      "slug": "teemee",
+      "roles": [
+        "Support",
+        "Tank"
+      ]
+    },
+    {
+      "name": "Teeri",
+      "slug": "teeri",
+      "roles": [
+        "Marksman"
+      ]
+    },
+    {
+      "name": "Tel'Annas",
+      "slug": "telannas",
+      "roles": [
+        "Marksman"
+      ]
+    },
+    {
+      "name": "Thane",
+      "slug": "thane",
+      "roles": [
+        "Tank",
+        "Fighter"
+      ]
+    },
+    {
+      "name": "The Flash",
+      "slug": "the-flash",
+      "roles": [
+        "Mage",
+        "Assassin"
+      ]
+    },
+    {
+      "name": "Thorne",
+      "slug": "thorne",
+      "roles": [
+        "Marksman"
+      ]
+    },
+    {
+      "name": "Toro",
+      "slug": "toro",
+      "roles": [
+        "Tank",
+        "Support"
+      ]
+    },
+    {
+      "name": "Tulen",
+      "slug": "tulen",
+      "roles": [
+        "Mage"
+      ]
+    },
+    {
+      "name": "Valhein",
+      "slug": "valhein",
+      "roles": [
+        "Marksman"
+      ]
+    },
+    {
+      "name": "Veera",
+      "slug": "veera",
+      "roles": [
+        "Mage"
+      ]
+    },
+    {
+      "name": "Veres",
+      "slug": "veres",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ]
+    },
+    {
+      "name": "Violet",
+      "slug": "violet",
+      "roles": [
+        "Marksman"
+      ]
+    },
+    {
+      "name": "Volkath",
+      "slug": "volkath",
+      "roles": [
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Wiro",
+      "slug": "wiro",
+      "roles": [
+        "Tank",
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Wisp",
+      "slug": "wisp",
+      "roles": [
+        "Marksman"
+      ]
+    },
+    {
+      "name": "Wonder Woman",
+      "slug": "wonder-woman",
+      "roles": [
+        "Fighter"
+      ]
+    },
+    {
+      "name": "WuKong",
+      "slug": "wukong",
+      "roles": [
+        "Assassin",
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Xeniel",
+      "slug": "xeniel",
+      "roles": [
+        "Tank",
+        "Support"
+      ]
+    },
+    {
+      "name": "Y'bneth",
+      "slug": "ybneth",
+      "roles": [
+        "Tank",
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Yan",
+      "slug": "yan",
+      "roles": [
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Yena",
+      "slug": "yena",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ]
+    },
+    {
+      "name": "Yorn",
+      "slug": "yorn",
+      "roles": [
+        "Marksman"
+      ]
+    },
+    {
+      "name": "Yue",
+      "slug": "yue",
+      "roles": [
+        "Mage"
+      ]
+    },
+    {
+      "name": "Zanis",
+      "slug": "zanis",
+      "roles": [
+        "Fighter"
+      ]
+    },
+    {
+      "name": "Zata",
+      "slug": "zata",
+      "roles": [
+        "Mage",
+        "Assassin"
+      ]
+    },
+    {
+      "name": "Zephys",
+      "slug": "zephys",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ]
+    },
+    {
+      "name": "Zill",
+      "slug": "zill",
+      "roles": [
+        "Mage",
+        "Assassin"
+      ]
+    },
+    {
+      "name": "Zip",
+      "slug": "zip",
+      "roles": [
+        "Support",
+        "Tank"
+      ]
+    },
+    {
+      "name": "Zuka",
+      "slug": "zuka",
+      "roles": [
+        "Fighter",
+        "Assassin"
+      ]
+    }
+  ],
+  "source": "https://www.rov.in.th/hero",
+  "fetchedAt": "2026-12-24T09:44:41.740Z"
+}

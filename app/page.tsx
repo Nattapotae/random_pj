@@ -1,1122 +1,257 @@
-// "use client";
-
-// import { useMemo, useState } from "react";
-
-// const roles = ["Tank", "Fighter", "Marksman", "Mage", "Assassin"];
-
-// function shuffle<T>(array: T[]) {
-//   const arr = [...array];
-//   for (let i = arr.length - 1; i > 0; i--) {
-//     const j = Math.floor(Math.random() * (i + 1));
-//     [arr[i], arr[j]] = [arr[j], arr[i]];
-//   }
-//   return arr;
-// }
-
-// function randomRoles(names: string[]) {
-//   const shuffled = shuffle(names);
-
-//   return shuffled.map((name, index) => {
-//     const role = roles[index % roles.length]; // วน role
-//     return { name, role };
-//   });
-// }
-
-// const [roleResult, setRoleResult] = useState<
-//   { name: string; role: string }[]
-// >([]);
-
-// function parseNames(input: string) {
-//   // 1 คน / 1 บรรทัด (ตัดว่าง + กันชื่อซ้ำแบบง่าย ๆ)
-//   const raw = input
-//     .split("\n")
-//     .map((n) => n.trim())
-//     .filter(Boolean);
-
-//   // unique by case-insensitive
-//   const seen = new Set<string>();
-//   const unique: string[] = [];
-//   for (const n of raw) {
-//     const key = n.toLowerCase();
-//     if (!seen.has(key)) {
-//       seen.add(key);
-//       unique.push(n);
-//     }
-//   }
-//   return unique;
-// }
-
-// const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-// export default function RandomTeamsPage() {
-//   const [input, setInput] = useState<string>("");
-//   const [teamA, setTeamA] = useState<string[]>([]);
-//   const [teamB, setTeamB] = useState<string[]>([]);
-//   const [error, setError] = useState<string>("");
-//   const [isShuffling, setIsShuffling] = useState(false);
-
-//   const names = useMemo(() => parseNames(input), [input]);
-
-//   // const handleRandom = async () => {
-//   //   setError("");
-//   //   if (names.length < 2) {
-//   //     setTeamA([]);
-//   //     setTeamB([]);
-//   //     setError("กรุณาใส่อย่างน้อย 2 คน");
-//   //     return;
-//   //   }
-
-//   //   setIsShuffling(true);
-
-//   //   // animation: สลับผลลัพธ์เร็ว ๆ ก่อนหยุด
-//   //   const cycles = 10;
-//   //   const interval = 90;
-
-//   //   for (let i = 0; i < cycles; i++) {
-//   //     await sleep(interval);
-//   //     const tmp = shuffle(names);
-//   //     const mid = Math.ceil(tmp.length / 2);
-//   //     setTeamA(tmp.slice(0, mid));
-//   //     setTeamB(tmp.slice(mid));
-//   //   }
-
-//   //   setIsShuffling(false);
-//   // };
-
-//   const handleRandomRole = () => {
-//   if (names.length === 0) {
-//     setError("กรุณาใส่รายชื่อก่อน");
-//     return;
-//   }
-
-//   const result = randomRoles(names);
-//   setRoleResult(result);
-// };
-
-//   // const handleRandomRole = () => {
-//   // if (names.length === 0) {
-//   //   setError("กรุณาใส่รายชื่อก่อน");
-//   //   return;
-//   // }
-
-//   const result = randomRoles(names);
-//   setRoleResult(result);
-// };
-
-//   const handleClear = () => {
-//     setInput("");
-//     setTeamA([]);
-//     setTeamB([]);
-//     setError("");
-//   };
-
-//   const copyTeam = async (label: string, team: string[]) => {
-//     const text = `${label}\n` + team.map((n, i) => `${i + 1}. ${n}`).join("\n");
-//     await navigator.clipboard.writeText(text);
-//   };
-// const handleRandomRole = () => {
-//   if (names.length === 0) {
-//     setError("กรุณาใส่รายชื่อก่อน");
-//     return;
-//   }
-
-//   const result = randomRoles(names);
-//   setRoleResult(result);
-// };
-//   const handleRandomWithRoles = async () => {
-//   return (
-//     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-//       {/* Overlay ตอนกำลังสุ่ม */}
-//       {isShuffling && (
-//         <div className="fixed inset-0 z-50 grid place-items-center bg-black/30 backdrop-blur-sm">
-//           <div className="rounded-2xl bg-white px-8 py-6 shadow-xl">
-//             <div className="dice-spin text-5xl">🎲</div>
-//           </div>
-//         </div>
-//       )}
-
-//       <div className="mx-auto max-w-5xl px-4 py-10">
-//         {/* Header */}
-//         <div className="mb-6 flex flex-col gap-2">
-//           <div className="inline-flex w-fit items-center gap-2 rounded-full border bg-white px-3 py-1 text-sm text-slate-700 shadow-sm">
-//             <span className="h-2 w-2 rounded-full bg-emerald-500" />
-//             Random Team Splitter
-//           </div>
-//           <h1 className="text-3xl font-semibold tracking-tight text-slate-900">
-//             สุ่มแบ่งทีม A / B
-//           </h1>
-//           <p className="text-slate-600">
-//             ใส่ชื่อ <span className="font-medium">1 คน ต่อ 1 บรรทัด</span>{" "}
-//             แล้วกดสุ่ม ระบบจะแบ่งครึ่งให้อัตโนมัติ (ถ้าจำนวนคี่ ทีม A จะมากกว่า
-//             1 คน)
-//           </p>
-//         </div>
-
-//         <div className="grid gap-6 lg:grid-cols-2">
-//           {/* Input Card */}
-//           <div className="rounded-2xl border bg-white p-5 shadow-sm">
-//             <div className="mb-3 flex items-center justify-between">
-//               <div>
-//                 <h2 className="text-base font-semibold text-slate-900">
-//                   รายชื่อผู้เข้าร่วม
-//                 </h2>
-//                 <p className="text-sm text-slate-600">
-//                   ตรวจพบ <span className="font-medium">{names.length}</span> คน
-//                   (ตัดชื่อซ้ำอัตโนมัติ)
-//                 </p>
-//               </div>
-
-//               <div className="flex items-center gap-2">
-//                 <button
-//                   onClick={handleClear}
-//                   disabled={isShuffling}
-//                   className="rounded-xl border px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
-//                 >
-//                   เคลียร์
-//                 </button>
-
-//                 <button
-//                   onClick={handleRandom}
-//                   disabled={isShuffling}
-//                   className={`rounded-xl px-4 py-2 text-sm font-medium text-white
-//                     ${
-//                       isShuffling
-//                         ? "bg-slate-500 animate-pulse cursor-not-allowed"
-//                         : "bg-slate-900 hover:bg-slate-800 active:scale-[0.99]"
-//                     }`}
-//                 >
-//                   {isShuffling ? "กำลังสุ่ม..." : "สุ่มทีม"}
-//                 </button>
-//               </div>
-//             </div>
-
-//             <textarea
-//               value={input}
-//               onChange={(e) => setInput(e.target.value)}
-//               rows={12}
-//               placeholder={
-//                 "พิมพ์ชื่อ 1 คน ต่อ 1 บรรทัด\nเช่น\nสมชาย\nสมหญิง\nAlex\nBen"
-//               }
-//               className="w-full resize-none rounded-2xl border bg-slate-50 p-4 text-sm text-slate-900 outline-none ring-0 placeholder:text-slate-400 focus:border-slate-300"
-//             />
-
-//             {error && (
-//               <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
-//                 {error}
-//               </div>
-//             )}
-
-//             <div className="mt-4 grid gap-3 sm:grid-cols-3">
-//               <div className="rounded-2xl border bg-white p-3">
-//                 <div className="text-xs text-slate-500">ทั้งหมด</div>
-//                 <div className="text-lg font-semibold text-slate-900">
-//                   {names.length}
-//                 </div>
-//               </div>
-//               <div className="rounded-2xl border bg-white p-3">
-//                 <div className="text-xs text-slate-500">ทีม A</div>
-//                 <div className="text-lg font-semibold text-slate-900">
-//                   {teamA.length || "—"}
-//                 </div>
-//               </div>
-//               <div className="rounded-2xl border bg-white p-3">
-//                 <div className="text-xs text-slate-500">ทีม B</div>
-//                 <div className="text-lg font-semibold text-slate-900">
-//                   {teamB.length || "—"}
-//                 </div>
-//               </div>
-//             </div>
-//           </div>
-
-//           {/* Result Card */}
-//           <div className="rounded-2xl border bg-white p-5 shadow-sm">
-//             <div className="mb-3 flex items-center justify-between">
-//               <div>
-//                 <h2 className="text-base font-semibold text-slate-900">
-//                   ผลการสุ่ม
-//                 </h2>
-//                 <p className="text-sm text-slate-600">
-//                   กดสุ่มได้เรื่อย ๆ จนกว่าจะพอใจ
-//                 </p>
-//               </div>
-//             </div>
-
-//             <div className="grid gap-4 sm:grid-cols-2">
-//               {/* Team A */}
-//               <div className="rounded-2xl border bg-gradient-to-b from-emerald-50 to-white p-4">
-//                 <div className="mb-3 flex items-center justify-between">
-//                   <div className="flex items-center gap-2">
-//                     <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600 text-sm font-semibold text-white">
-//                       A
-//                     </span>
-//                     <div>
-//                       <div className="font-semibold text-slate-900">ทีม A</div>
-//                       <div className="text-xs text-slate-600">
-//                         {teamA.length || 0} คน
-//                       </div>
-//                     </div>
-//                   </div>
-
-//                   <button
-//                     onClick={() => copyTeam("Team A", teamA)}
-//                     disabled={teamA.length === 0}
-//                     className="rounded-xl border bg-white px-3 py-2 text-xs text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
-//                   >
-//                     Copy
-//                   </button>
-//                 </div>
-
-//                 <div className="space-y-2">
-//                   {teamA.length === 0 ? (
-//                     <div className="rounded-xl border bg-white p-3 text-sm text-slate-500">
-//                       ยังไม่มีผลลัพธ์
-//                     </div>
-//                   ) : (
-//                     teamA.map((n, i) => (
-//                       <div
-//                         key={`A-${i}`}
-//                         className="pop-in flex items-center justify-between rounded-xl border bg-white px-3 py-2"
-//                       >
-//                         <div className="text-sm text-slate-900">{n}</div>
-//                         <div className="text-xs text-slate-500">#{i + 1}</div>
-//                       </div>
-//                     ))
-//                   )}
-//                 </div>
-//               </div>
-
-//               {/* Team B */}
-//               <div className="rounded-2xl border bg-gradient-to-b from-indigo-50 to-white p-4">
-//                 <div className="mb-3 flex items-center justify-between">
-//                   <div className="flex items-center gap-2">
-//                     <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 text-sm font-semibold text-white">
-//                       B
-//                     </span>
-//                     <div>
-//                       <div className="font-semibold text-slate-900">ทีม B</div>
-//                       <div className="text-xs text-slate-600">
-//                         {teamB.length || 0} คน
-//                       </div>
-//                     </div>
-//                   </div>
-
-//                   <button
-//                     onClick={() => copyTeam("Team B", teamB)}
-//                     disabled={teamB.length === 0}
-//                     className="rounded-xl border bg-white px-3 py-2 text-xs text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
-//                   >
-//                     Copy
-//                   </button>
-//                 </div>
-
-//                 <div className="space-y-2">
-//                   {teamB.length === 0 ? (
-//                     <div className="rounded-xl border bg-white p-3 text-sm text-slate-500">
-//                       ยังไม่มีผลลัพธ์
-//                     </div>
-//                   ) : (
-//                     teamB.map((n, i) => (
-//                       <div
-//                         key={`B-${i}`}
-//                         className="pop-in flex items-center justify-between rounded-xl border bg-white px-3 py-2"
-//                       >
-//                         <div className="text-sm text-slate-900">{n}</div>
-//                         <div className="text-xs text-slate-500">#{i + 1}</div>
-//                       </div>
-//                     ))
-//                   )}
-//                 </div>
-//               </div>
-//             </div>
-
-//             <div className="mt-4 rounded-2xl border bg-slate-50 p-4 text-sm text-slate-600">
-//               <div className="font-medium text-slate-900">Tip</div>
-//               ถ้าอยากเพิ่มกติกา (ล็อคหัวหน้าทีม / กันคนอยู่ทีมเดียวกัน /
-//               สุ่มหลายทีม) บอกเงื่อนไขมาได้เลย
-//             </div>
-//           </div>
-//         </div>
-//       </div>
-
-//       {/* CSS สำหรับ pop-in animation */}
-//       <style jsx global>{`
-//         @keyframes diceSpin {
-//           0% {
-//             transform: rotate(0deg) scale(1);
-//           }
-//           50% {
-//             transform: rotate(180deg) scale(1.05);
-//           }
-//           100% {
-//             transform: rotate(360deg) scale(1);
-//           }
-//         }
-
-//         .dice-spin {
-//           animation: diceSpin 1.6s ease-in-out infinite;
-//           transform-origin: center;
-//         }
-//       `}</style>
-//     </div>
-//   );
-// }
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import snapshot from "@/data/heroes.json";
+import { ROLES, assignHeroes, assignRoles, parseNames, preserveTeams, splitTeams, type Hero, type Player, type Preferences, type Role, type Team } from "@/lib/randomizer";
 
-type PlayerRole = "Tank" | "Fighter" | "Marksman" | "Mage" | "Assassin";
-
-type TeamPlayer = {
-  name: string;
-  role?: PlayerRole;
-  preferredRoles: PlayerRole[];
-  isReserve?: boolean;
-};
-
-const ROV_ROLES: PlayerRole[] = [
-  "Tank",
-  "Fighter",
-  "Marksman",
-  "Mage",
-  "Assassin",
-];
-
-const ROLE_LABEL: Record<PlayerRole, string> = {
-  Tank: "🛡️ Tank",
-  Fighter: "⚔️ Fighter",
-  Marksman: "🏹 Marksman",
-  Mage: "🧙 Mage",
-  Assassin: "🗡️ Assassin",
-};
-
-function shuffle<T>(array: T[]) {
-  const arr = [...array];
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
-}
-
-function parseNames(input: string) {
-  const raw = input
-    .split("\n")
-    .map((n) => n.trim())
-    .filter(Boolean);
-
-  const seen = new Set<string>();
-  const unique: string[] = [];
-
-  for (const n of raw) {
-    const key = n.toLowerCase();
-    if (!seen.has(key)) {
-      seen.add(key);
-      unique.push(n);
-    }
-  }
-
-  return unique;
-}
-
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-function splitIntoTwoTeams(names: string[]) {
-  const shuffled = shuffle(names);
-  const mid = Math.ceil(shuffled.length / 2);
-  return {
-    teamA: shuffled.slice(0, mid),
-    teamB: shuffled.slice(mid),
-  };
-}
-
-function assignRolesByPreference(
-  teamNames: string[],
-  preferences: Record<string, PlayerRole[]>
-): TeamPlayer[] {
-  const players = shuffle(
-    teamNames.map((name) => ({
-      name,
-      preferredRoles:
-        preferences[name] && preferences[name].length > 0
-          ? preferences[name]
-          : [...ROV_ROLES],
-    }))
-  );
-
-  const assigned: TeamPlayer[] = [];
-  const waiting: TeamPlayer[] = [];
-  const availableRoles = shuffle([...ROV_ROLES]);
-
-  for (const player of players) {
-    const matchedRole = availableRoles.find((role) =>
-      player.preferredRoles.includes(role)
-    );
-
-    if (matchedRole) {
-      assigned.push({
-        name: player.name,
-        role: matchedRole,
-        preferredRoles: player.preferredRoles,
-        isReserve: false,
-      });
-
-      const idx = availableRoles.indexOf(matchedRole);
-      if (idx !== -1) {
-        availableRoles.splice(idx, 1);
-      }
-    } else {
-      waiting.push({
-        name: player.name,
-        preferredRoles: player.preferredRoles,
-        isReserve: false,
-      });
-    }
-  }
-
-  for (const player of waiting) {
-    if (availableRoles.length > 0) {
-      const fallbackRole = availableRoles.shift();
-      if (fallbackRole) {
-        assigned.push({
-          name: player.name,
-          role: fallbackRole,
-          preferredRoles: player.preferredRoles,
-          isReserve: false,
-        });
-      }
-    } else {
-      assigned.push({
-        name: player.name,
-        preferredRoles: player.preferredRoles,
-        isReserve: true,
-      });
-    }
-  }
-
-  return assigned;
-}
-
-function formatSimpleTeamText(label: string, team: string[]) {
-  if (team.length === 0) return `${label}\n-`;
-  return `${label}\n${team.map((n, i) => `${i + 1}. ${n}`).join("\n")}`;
-}
-
-function formatRoleTeamText(label: string, team: TeamPlayer[]) {
-  if (team.length === 0) return `${label}\n-`;
-  return `${label}\n${team
-    .map((p, i) =>
-      `${i + 1}. ${p.name} - ${p.isReserve ? "สำรอง" : p.role ?? "-"}`
-    )
-    .join("\n")}`;
-}
+const ROLE_LABEL: Record<Role, string> = { Tank: "🛡️ Tank", Fighter: "⚔️ Fighter", Marksman: "🏹 Marksman", Mage: "🧙 Mage", Assassin: "🗡️ Assassin", Support: "💚 Support" };
+const button = "rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50";
+type Mode = "teams" | "roles" | "heroes" | "teamsRoles" | "all";
 
 export default function RandomTeamsPage() {
-  const [input, setInput] = useState<string>("");
-  const [teamA, setTeamA] = useState<string[]>([]);
-  const [teamB, setTeamB] = useState<string[]>([]);
-  const [teamAWithRole, setTeamAWithRole] = useState<TeamPlayer[]>([]);
-  const [teamBWithRole, setTeamBWithRole] = useState<TeamPlayer[]>([]);
-  const [soloRoleResult, setSoloRoleResult] = useState<TeamPlayer[]>([]);
-  const [error, setError] = useState<string>("");
-  const [isShuffling, setIsShuffling] = useState(false);
-  const [preferences, setPreferences] = useState<Record<string, PlayerRole[]>>(
-    {}
-  );
-
+  const [input, setInput] = useState("");
+  const [splitInput, setSplitInput] = useState(false);
+  const [teamInputs, setTeamInputs] = useState({ A: "", B: "" });
+  const [preferences, setPreferences] = useState<Preferences>({});
+  const [marks, setMarks] = useState<Record<string, Team | "">>({});
+  const [players, setPlayers] = useState<Player[]>([]);
+  const [heroes, setHeroes] = useState<Hero[]>(snapshot.heroes as Hero[]);
+  const [heroStatus, setHeroStatus] = useState("กำลังตรวจสอบข้อมูลฮีโร่…");
+  const [loadingHeroes, setLoadingHeroes] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
   const names = useMemo(() => parseNames(input), [input]);
+  const duplicateTeamNames = splitInput
+    ? parseNames(teamInputs.B).filter((name) => parseNames(teamInputs.A).some((other) => other.toLowerCase() === name.toLowerCase()))
+    : [];
 
-  const rovStatus =
-    names.length === 0
-      ? "ยังไม่มีรายชื่อ"
-      : names.length <= 5
-      ? `สุ่ม role ได้ ${names.length} คน แบบไม่ซ้ำ`
-      : `สุ่มได้ แต่ต่อทีมจะมี role ไม่ซ้ำสูงสุด 5 คน คนที่เกินเป็นสำรอง`;
+  function updateTeamInputs(next: { A: string; B: string }) {
+    setTeamInputs(next);
+    updateInput([next.A, next.B].join("\n"));
+    setMarks(Object.fromEntries([
+      ...parseNames(next.B).map((name) => [name, "B" as const]),
+      ...parseNames(next.A).map((name) => [name, "A" as const]),
+    ]));
+  }
 
-  const handleRandomTeamsOnly = async () => {
-    setError("");
-    setSoloRoleResult([]);
-    setTeamAWithRole([]);
-    setTeamBWithRole([]);
-
-    if (names.length < 2) {
-      setTeamA([]);
-      setTeamB([]);
-      setError("กรุณาใส่อย่างน้อย 2 คน");
+  function toggleInputMode() {
+    if (splitInput) {
+      if (duplicateTeamNames.length) {
+        setError("กรุณาลบชื่อที่ซ้ำข้ามทีมก่อนรวมช่องรายชื่อ");
+        return;
+      }
+      setSplitInput(false);
       return;
     }
-
-    setIsShuffling(true);
-
-    const cycles = 10;
-    const interval = 90;
-
-    for (let i = 0; i < cycles; i++) {
-      await sleep(interval);
-      const { teamA, teamB } = splitIntoTwoTeams(names);
-      setTeamA(teamA);
-      setTeamB(teamB);
-    }
-
-    setIsShuffling(false);
-  };
-
-  const handleRandomRoleOnly = async () => {
-    setError("");
-    setTeamA([]);
-    setTeamB([]);
-    setTeamAWithRole([]);
-    setTeamBWithRole([]);
-
-    if (names.length < 1) {
-      setSoloRoleResult([]);
-      setError("กรุณาใส่รายชื่ออย่างน้อย 1 คน");
-      return;
-    }
-
-    setIsShuffling(true);
-
-    const cycles = 8;
-    const interval = 90;
-
-    for (let i = 0; i < cycles; i++) {
-      await sleep(interval);
-      const assigned = assignRolesByPreference(names, preferences);
-      setSoloRoleResult(assigned);
-    }
-
-    setIsShuffling(false);
-  };
-
-  const handleRandomTeamAndRole = async () => {
-    setError("");
-    setSoloRoleResult([]);
-
-    if (names.length < 2) {
-      setTeamA([]);
-      setTeamB([]);
-      setTeamAWithRole([]);
-      setTeamBWithRole([]);
-      setError("กรุณาใส่อย่างน้อย 2 คน");
-      return;
-    }
-
-    setIsShuffling(true);
-
-    const cycles = 10;
-    const interval = 100;
-
-    for (let i = 0; i < cycles; i++) {
-      await sleep(interval);
-
-      const { teamA, teamB } = splitIntoTwoTeams(names);
-      setTeamA(teamA);
-      setTeamB(teamB);
-      setTeamAWithRole(assignRolesByPreference(teamA, preferences));
-      setTeamBWithRole(assignRolesByPreference(teamB, preferences));
-    }
-
-    setIsShuffling(false);
-  };
-
-  const handleClear = () => {
-    setInput("");
-    setTeamA([]);
-    setTeamB([]);
-    setTeamAWithRole([]);
-    setTeamBWithRole([]);
-    setSoloRoleResult([]);
-    setError("");
-    setPreferences({});
-  };
-
-  const toggleRole = (name: string, role: PlayerRole) => {
-    setPreferences((prev) => {
-      const current = prev[name] || [];
-      const exists = current.includes(role);
-
-      return {
-        ...prev,
-        [name]: exists
-          ? current.filter((r) => r !== role)
-          : [...current, role],
-      };
+    const current = preserveTeams(names, marks, players);
+    updateTeamInputs({
+      A: current.filter((player) => player.team !== "B").map((player) => player.name).join("\n"),
+      B: current.filter((player) => player.team === "B").map((player) => player.name).join("\n"),
     });
-  };
+    setSplitInput(true);
+  }
 
-  const selectAllRoles = (name: string) => {
-    setPreferences((prev) => ({
-      ...prev,
-      [name]: [...ROV_ROLES],
-    }));
-  };
-
-  const clearRoles = (name: string) => {
-    setPreferences((prev) => ({
-      ...prev,
-      [name]: [],
-    }));
-  };
-
-  const copyTeamsOnly = async () => {
-    const text = [
-      formatSimpleTeamText("Team A", teamA),
-      "",
-      formatSimpleTeamText("Team B", teamB),
-    ].join("\n");
-
-    await navigator.clipboard.writeText(text);
-  };
-
-  const copyRoleOnly = async () => {
-    const text = formatRoleTeamText("ROV Roles", soloRoleResult);
-    await navigator.clipboard.writeText(text);
-  };
-
-  const copyTeamAndRole = async () => {
-    const text = [
-      formatRoleTeamText("Team A", teamAWithRole),
-      "",
-      formatRoleTeamText("Team B", teamBWithRole),
-    ].join("\n");
-
-    await navigator.clipboard.writeText(text);
-  };
-
-  const renderRoleBadge = (player: TeamPlayer) => {
-    if (player.isReserve) {
-      return (
-        <span className="rounded-full border bg-amber-50 px-2 py-1 text-xs text-amber-700">
-          สำรอง
-        </span>
-      );
+  async function loadHeroes(signal?: AbortSignal) {
+    setLoadingHeroes(true);
+    try {
+      const response = await fetch("/api/heroes", { signal });
+      if (!response.ok) throw new Error("โหลดข้อมูลไม่สำเร็จ");
+      const data = await response.json();
+      if (!Array.isArray(data.heroes) || !data.heroes.length) throw new Error("ไม่พบข้อมูลฮีโร่");
+      setHeroes(data.heroes);
+      setHeroStatus(data.fallback ? `ใช้ข้อมูลสำรองวันที่ ${new Date(data.fetchedAt).toLocaleDateString("th-TH")}` : "โหลดข้อมูลจากเว็บ RoV แล้ว");
+    } catch {
+      if (!signal?.aborted) setHeroStatus(`เชื่อมต่อไม่ได้ ใช้ข้อมูลสำรองวันที่ ${new Date(snapshot.fetchedAt).toLocaleDateString("th-TH")}`);
+    } finally {
+      if (!signal?.aborted) setLoadingHeroes(false);
     }
+  }
 
-    if (!player.role) return null;
+  useEffect(() => {
+    const controller = new AbortController();
+    void loadHeroes(controller.signal);
+    return () => controller.abort();
+  }, []);
 
-    return (
-      <span className="rounded-full border bg-slate-50 px-2 py-1 text-xs text-slate-700">
-        {ROLE_LABEL[player.role]}
-      </span>
-    );
-  };
+  function updateInput(value: string) {
+    const remaining = new Set(parseNames(value));
+    setInput(value);
+    setPlayers([]);
+    setMarks((current) => Object.fromEntries(Object.entries(current).filter(([name]) => remaining.has(name))));
+    setPreferences((current) => Object.fromEntries(Object.entries(current).filter(([name]) => remaining.has(name))));
+    setMessage("");
+    setError("");
+  }
 
-  const renderPreferenceBadges = (name: string) => {
-    const selected = preferences[name] || [];
+  function markTeam(name: string, team: Team | "") {
+    setMarks((current) => ({ ...current, [name]: team }));
+    // Changing a roster invalidates assignments that could conflict in the new team.
+    setPlayers((current) => current.map((player) => ({ name: player.name, team: player.name === name ? team || undefined : player.team })));
+    setMessage("");
+    setError("");
+  }
 
-    if (selected.length === 0) {
-      return (
-        <span className="text-xs text-slate-500">ไม่เลือก = เล่นได้ทุกตำแหน่ง</span>
-      );
+  function toggleRole(name: string, role: Role) {
+    setPreferences((current) => {
+      const selected = current[name] || [];
+      return { ...current, [name]: selected.includes(role) ? selected.filter((item) => item !== role) : [...selected, role] };
+    });
+  }
+
+  function randomize(mode: Mode) {
+    setError("");
+    setMessage("");
+    if (duplicateTeamNames.length) {
+      setError("มีชื่อซ้ำข้ามทีม กรุณาให้แต่ละคนอยู่เพียงทีมเดียวก่อนสุ่ม");
+      return;
     }
+    const randomTeams = ["teams", "teamsRoles", "all"].includes(mode);
+    if (names.length < (randomTeams ? 2 : 1)) {
+      setError(randomTeams ? "กรุณาใส่รายชื่ออย่างน้อย 2 คน" : "กรุณาใส่รายชื่ออย่างน้อย 1 คน");
+      return;
+    }
+    try {
+      let result = randomTeams ? splitTeams(names, marks) : preserveTeams(names, marks, players);
+      if (mode === "roles" || mode === "teamsRoles" || mode === "all") result = assignRoles(result, preferences);
+      if (mode === "heroes" || mode === "all") result = assignHeroes(result, heroes, preferences);
+      setPlayers(result);
+      setMessage(mode === "heroes" ? "สุ่มฮีโร่แล้ว โดยคงทีมและตำแหน่งเดิม" : mode === "roles" ? "สุ่มตำแหน่งแล้ว โดยคงทีมเดิม และล้างฮีโร่รอบก่อน" : "สุ่มเรียบร้อย โดยคงทีมที่ mark ไว้");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "สุ่มไม่สำเร็จ กรุณาลองอีกครั้ง");
+    }
+  }
 
-    return (
-      <div className="flex flex-wrap gap-1">
-        {selected.map((role) => (
-          <span
-            key={`${name}-${role}`}
-            className="rounded-full border bg-slate-50 px-2 py-1 text-[11px] text-slate-700"
-          >
-            {ROLE_LABEL[role]}
-          </span>
-        ))}
-      </div>
-    );
-  };
+  function lockCurrentTeams() {
+    setMarks(Object.fromEntries(players.filter((player) => player.team).map((player) => [player.name, player.team!])));
+    setMessage("mark ทีมจากผลล่าสุดแล้ว สุ่มครั้งต่อไปจะคงทีมเหล่านี้ไว้");
+  }
+
+  async function copyResults() {
+    const text = ["A", "B", undefined].map((team) => {
+      const members = players.filter((player) => player.team === team);
+      if (!members.length) return "";
+      return [team ? `ทีม ${team}` : "ยังไม่กำหนดทีม", ...members.map((player, index) => `${index + 1}. ${player.name}${player.isReserve ? " — สำรอง" : `${player.role ? ` — ${player.role}` : ""}${player.hero ? ` — ${player.hero.name}` : ""}`}`)].join("\n");
+    }).filter(Boolean).join("\n\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setMessage("คัดลอกผลลัพธ์แล้ว");
+    } catch {
+      setError("คัดลอกไม่ได้ กรุณาอนุญาตการใช้คลิปบอร์ด หรือเลือกข้อความแล้วคัดลอกเอง");
+    }
+  }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-      {isShuffling && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/30 backdrop-blur-sm">
-          <div className="rounded-2xl bg-white px-8 py-6 shadow-xl">
-            <div className="dice-spin text-5xl">🎲</div>
-          </div>
-        </div>
-      )}
-
+    <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-900">
       <div className="mx-auto max-w-7xl px-4 py-10">
-        <div className="mb-6 flex flex-col gap-2">
-          <div className="inline-flex w-fit items-center gap-2 rounded-full border bg-white px-3 py-1 text-sm text-slate-700 shadow-sm">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            Random Team Splitter - ROV Preference Mode
-          </div>
-
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-900">
-            สุ่มทีม + เลือกตำแหน่ง ROV ได้
-          </h1>
-
-          <p className="text-slate-600">
-            1 ทีม role ห้ามซ้ำ และคนที่เกินจาก 5 role จะถูกเป็นสำรอง
-          </p>
-        </div>
-
-        <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
+        <header className="mb-8 space-y-3">
+          <span className="inline-block rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800">ROV • Random Team Splitter</span>
+          <h1 className="text-3xl font-semibold tracking-tight">สุ่มทีม ตำแหน่ง และฮีโร่</h1>
+          <p className="text-slate-600">มากับทีมเดิมก็เล่นได้ — mark ทีมไว้ แล้วสุ่มเฉพาะตำแหน่งหรือเฉพาะตัว</p>
+        </header>
+        <div className="grid items-start gap-6 lg:grid-cols-2">
           <div className="space-y-6">
-            <div className="rounded-2xl border bg-white p-5 shadow-sm">
-              <div className="mb-3 flex items-start justify-between gap-3">
-                <div>
-                  <h2 className="text-base font-semibold text-slate-900">
-                    รายชื่อผู้เล่น
-                  </h2>
-                  <p className="text-sm text-slate-600">
-                    ตรวจพบ <span className="font-medium">{names.length}</span> คน
-                    (ตัดชื่อซ้ำอัตโนมัติ)
-                  </p>
-                </div>
-
-                <button
-                  onClick={handleClear}
-                  disabled={isShuffling}
-                  className="rounded-xl border px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  เคลียร์
-                </button>
-              </div>
-
-              <textarea
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                rows={12}
-                placeholder={"พิมพ์ชื่อ 1 คน ต่อ 1 บรรทัด"}
-                className="w-full resize-none rounded-2xl border bg-slate-50 p-4 text-sm text-slate-900 outline-none ring-0 placeholder:text-slate-400 focus:border-slate-300"
-              />
-
-              {error && (
-                <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
-                  {error}
-                </div>
-              )}
-
-              <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                <div className="rounded-2xl border bg-white p-3">
-                  <div className="text-xs text-slate-500">ทั้งหมด</div>
-                  <div className="text-lg font-semibold text-slate-900">
-                    {names.length}
-                  </div>
-                </div>
-
-                <div className="rounded-2xl border bg-white p-3">
-                  <div className="text-xs text-slate-500">สถานะ ROV</div>
-                  <div className="text-sm font-semibold text-slate-900">
-                    {rovStatus}
-                  </div>
-                </div>
-
-                <div className="rounded-2xl border bg-white p-3">
-                  <div className="text-xs text-slate-500">โหมดที่รองรับ</div>
-                  <div className="text-sm font-semibold text-slate-900">
-                    ทีม / role / ทีม+role
-                  </div>
+            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                <div><h2 className="font-semibold">รายชื่อผู้เล่น</h2><p className="text-sm text-slate-500">{names.length} คน • ตัดชื่อซ้ำอัตโนมัติ</p></div>
+                <div className="flex flex-wrap gap-2">
+                  <button className={button} aria-pressed={splitInput} onClick={toggleInputMode}>{splitInput ? "รวมช่องรายชื่อ" : "แยกช่องทีม A / B"}</button>
+                  <button className={button} onClick={() => { updateInput(""); setTeamInputs({ A: "", B: "" }); setPreferences({}); setMarks({}); }}>เคลียร์</button>
                 </div>
               </div>
-
-              <div className="mt-4 grid gap-3">
-                <button
-                  onClick={handleRandomTeamsOnly}
-                  disabled={isShuffling}
-                  className={`rounded-xl px-4 py-3 text-sm font-medium text-white ${
-                    isShuffling
-                      ? "cursor-not-allowed bg-slate-500"
-                      : "bg-slate-900 hover:bg-slate-800"
-                  }`}
-                >
-                  {isShuffling ? "กำลังสุ่ม..." : "สุ่มทีม A / B"}
-                </button>
-
+              {splitInput ? <>
+                <p className="mb-3 text-sm text-slate-600">ใส่ชื่อ 1 คน ต่อ 1 บรรทัดในช่องทีมที่ต้องการ ระบบ mark ทีมให้อัตโนมัติ</p>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <button
-                    onClick={handleRandomRoleOnly}
-                    disabled={isShuffling}
-                    className="rounded-xl border bg-white px-4 py-3 text-sm font-medium text-slate-900 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    สุ่มตำแหน่งอย่างเดียว
-                  </button>
-
-                  <button
-                    onClick={handleRandomTeamAndRole}
-                    disabled={isShuffling}
-                    className="rounded-xl bg-emerald-600 px-4 py-3 text-sm font-medium text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    สุ่มทีม + ตำแหน่ง
-                  </button>
+                  {(["A", "B"] as const).map((team) => <div key={team}>
+                    <label htmlFor={`players-${team}`} className={`mb-2 block text-sm font-semibold ${team === "A" ? "text-emerald-700" : "text-indigo-700"}`}>ทีม {team} • {parseNames(teamInputs[team]).length} คน</label>
+                    <textarea id={`players-${team}`} value={teamInputs[team]} onChange={(event) => updateTeamInputs({ ...teamInputs, [team]: event.target.value })} rows={7} placeholder={`รายชื่อทีม ${team}\n1 คน ต่อ 1 บรรทัด`} className={`w-full resize-y rounded-xl border p-4 text-sm ${team === "A" ? "border-emerald-200 bg-emerald-50 focus:outline-emerald-600" : "border-indigo-200 bg-indigo-50 focus:outline-indigo-600"}`} />
+                  </div>)}
                 </div>
+                {duplicateTeamNames.length > 0 && <p role="alert" className="mt-2 text-sm text-rose-700">ชื่อซ้ำข้ามทีม: {duplicateTeamNames.join(", ")} — กรุณาเก็บไว้เพียงทีมเดียว</p>}
+              </> : <>
+              <label htmlFor="players" className="mb-2 block text-sm text-slate-600">ใส่ชื่อ 1 คน ต่อ 1 บรรทัด</label>
+              <textarea id="players" value={input} onChange={(event) => updateInput(event.target.value)} rows={7} placeholder={"เช่น\nสมชาย\nสมหญิง\nAlex\nBen"} className="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm focus:outline-emerald-600" />
+              </>}
+              <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                <button className={button} onClick={() => randomize("teams")}>สุ่มทีม A / B</button>
+                <button className={button} onClick={() => randomize("teamsRoles")}>สุ่มทีม + ตำแหน่ง</button>
+                <button className={button} onClick={() => randomize("roles")}>สุ่มตำแหน่งอย่างเดียว</button>
+                <button className={button} onClick={() => randomize("heroes")}>สุ่มตัวอย่างเดียว</button>
+                <button className="rounded-xl bg-emerald-600 px-4 py-3 text-sm font-medium text-white hover:bg-emerald-700 sm:col-span-2" onClick={() => randomize("all")}>สุ่มทีม + ตำแหน่ง + ตัว</button>
               </div>
-            </div>
-
-            <div className="rounded-2xl border bg-white p-5 shadow-sm">
-              <div className="mb-4">
-                <h2 className="text-base font-semibold text-slate-900">
-                  เลือกตำแหน่งที่แต่ละคนอยากเล่น
-                </h2>
-                <p className="text-sm text-slate-600">
-                  ไม่เลือกอะไรเลย = ระบบมองว่าเล่นได้ทุก role
-                </p>
+              <p className="mt-3 text-xs leading-5 text-slate-500">โหมดตำแหน่ง/ตัวอย่างเดียวจะใช้ทีมที่ mark หรือทีมจากผลล่าสุด คนที่ยังไม่มีทีมจะสุ่มเป็นกลุ่มแยก ไม่แบ่งทีมให้อัตโนมัติ</p>
+              {error && <p role="alert" className="mt-3 rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
+              {message && <p role="status" className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">{message}</p>}
+            </section>
+            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h2 className="font-semibold">mark ทีมและเลือกตำแหน่งที่อยากเล่น</h2>
+              <p className="mb-4 mt-1 text-sm text-slate-500">{splitInput ? "mark ทีมอัตโนมัติตามช่องรายชื่อด้านบน ย้ายทีมโดยย้ายชื่อไปอีกช่อง" : "เลือกทีมเดียวกันเพื่อให้อยู่ด้วยกัน"} • ไม่เลือกตำแหน่ง = เล่นได้ทุกตำแหน่ง</p>
+              {!names.length && <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-500">ใส่รายชื่อด้านบนเพื่อเริ่มจัดทีม</p>}
+              <div className="space-y-3">
+                {names.map((name) => <div key={name} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <span className="break-all font-medium">{name}</span>
+                    <label className="flex items-center gap-2 text-sm">ทีม
+                      <select disabled={splitInput} aria-label={`ทีมของ ${name}`} value={marks[name] || ""} onChange={(event) => markTeam(name, event.target.value as Team | "")} className="rounded-lg border border-slate-200 bg-white px-3 py-2 disabled:bg-slate-100 disabled:text-slate-600">
+                        <option value="">ไม่ mark ทีม</option><option value="A">ทีม A (ล็อก)</option><option value="B">ทีม B (ล็อก)</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {ROLES.map((role) => <button key={role} aria-pressed={(preferences[name] || []).includes(role)} onClick={() => toggleRole(name, role)} className={`rounded-lg border px-3 py-2 text-xs ${(preferences[name] || []).includes(role) ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-100"}`}>{ROLE_LABEL[role]}</button>)}
+                    <button className="px-2 text-xs text-slate-500 underline" onClick={() => setPreferences((current) => ({ ...current, [name]: [] }))}>ล้างตำแหน่ง</button>
+                  </div>
+                </div>)}
               </div>
-
-              {names.length === 0 ? (
-                <div className="rounded-xl border bg-slate-50 p-4 text-sm text-slate-500">
-                  ใส่รายชื่อก่อน แล้วส่วนเลือกตำแหน่งจะขึ้นให้อัตโนมัติ
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  {names.map((name) => {
-                    const selected = preferences[name] || [];
-
-                    return (
-                      <div
-                        key={name}
-                        className="rounded-2xl border bg-slate-50 p-4"
-                      >
-                        <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                          <div>
-                            <div className="font-medium text-slate-900">{name}</div>
-                            <div className="mt-1">{renderPreferenceBadges(name)}</div>
-                          </div>
-
-                          <div className="flex items-center gap-2">
-                            <button
-                              type="button"
-                              onClick={() => selectAllRoles(name)}
-                              className="rounded-lg border bg-white px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50"
-                            >
-                              เลือกทั้งหมด
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => clearRoles(name)}
-                              disabled={selected.length === 0}
-                              className="rounded-lg border bg-white px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
-                            >
-                              ล้าง
-                            </button>
-                          </div>
-                        </div>
-
-                        <div className="flex flex-wrap gap-2">
-                          {ROV_ROLES.map((role) => {
-                            const active = selected.includes(role);
-
-                            return (
-                              <button
-                                key={`${name}-${role}`}
-                                type="button"
-                                onClick={() => toggleRole(name, role)}
-                                className={`rounded-xl border px-3 py-2 text-sm transition ${
-                                  active
-                                    ? "border-slate-900 bg-slate-900 text-white"
-                                    : "bg-white text-slate-700 hover:bg-slate-100"
-                                }`}
-                              >
-                                {ROLE_LABEL[role]}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+            </section>
           </div>
-
           <div className="space-y-6">
-            <div className="rounded-2xl border bg-white p-5 shadow-sm">
-              <div className="mb-4 flex items-center justify-between">
-                <div>
-                  <h2 className="text-base font-semibold text-slate-900">
-                    ผลการสุ่มทีม
-                  </h2>
-                </div>
-
-                <button
-                  onClick={copyTeamsOnly}
-                  disabled={teamA.length === 0 && teamB.length === 0}
-                  className="rounded-xl border bg-white px-3 py-2 text-xs text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  Copy ทีม
-                </button>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border bg-gradient-to-b from-emerald-50 to-white p-4">
-                  <div className="mb-3 font-semibold text-slate-900">ทีม A</div>
-                  <div className="space-y-2">
-                    {teamA.length === 0 ? (
-                      <div className="rounded-xl border bg-white p-3 text-sm text-slate-500">
-                        ยังไม่มีผลลัพธ์
-                      </div>
-                    ) : (
-                      teamA.map((n, i) => (
-                        <div
-                          key={`A-${n}-${i}`}
-                          className="rounded-xl border bg-white px-3 py-2 text-sm text-slate-900"
-                        >
-                          {i + 1}. {n}
-                        </div>
-                      ))
-                    )}
-                  </div>
-                </div>
-
-                <div className="rounded-2xl border bg-gradient-to-b from-indigo-50 to-white p-4">
-                  <div className="mb-3 font-semibold text-slate-900">ทีม B</div>
-                  <div className="space-y-2">
-                    {teamB.length === 0 ? (
-                      <div className="rounded-xl border bg-white p-3 text-sm text-slate-500">
-                        ยังไม่มีผลลัพธ์
-                      </div>
-                    ) : (
-                      teamB.map((n, i) => (
-                        <div
-                          key={`B-${n}-${i}`}
-                          className="rounded-xl border bg-white px-3 py-2 text-sm text-slate-900"
-                        >
-                          {i + 1}. {n}
-                        </div>
-                      ))
-                    )}
-                  </div>
+            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" aria-label="ผลการสุ่ม">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <h2 className="font-semibold">ผลการสุ่ม</h2>
+                <div className="flex flex-wrap gap-2">
+                  <button className={button} onClick={lockCurrentTeams} disabled={!players.some((player) => player.team)}>mark ทีมจากผลนี้</button>
+                  <button className={button} onClick={copyResults} disabled={!players.length}>Copy ผลลัพธ์</button>
                 </div>
               </div>
-            </div>
-
-            <div className="rounded-2xl border bg-white p-5 shadow-sm">
-              <div className="mb-4 flex items-center justify-between">
-                <h2 className="text-base font-semibold text-slate-900">
-                  ผลการสุ่มตำแหน่ง
-                </h2>
-
-                <button
-                  onClick={copyRoleOnly}
-                  disabled={soloRoleResult.length === 0}
-                  className="rounded-xl border bg-white px-3 py-2 text-xs text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  Copy role
-                </button>
-              </div>
-
-              <div className="space-y-2">
-                {soloRoleResult.length === 0 ? (
-                  <div className="rounded-xl border bg-slate-50 p-3 text-sm text-slate-500">
-                    ยังไม่มีผลลัพธ์
-                  </div>
-                ) : (
-                  soloRoleResult.map((player, i) => (
-                    <div
-                      key={`${player.name}-${i}`}
-                      className="rounded-xl border bg-white px-3 py-3"
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="text-sm font-medium text-slate-900">
-                          {player.name}
-                        </div>
-                        {renderRoleBadge(player)}
+              {!players.length && <p className="rounded-xl bg-slate-50 p-6 text-center text-sm text-slate-500">ใส่รายชื่อ เลือกโหมด แล้วกดสุ่มได้เลย</p>}
+              <div className="space-y-4">
+                {(["A", "B", undefined] as const).map((team) => {
+                  const members = players.filter((player) => player.team === team);
+                  if (!members.length) return null;
+                  return <div key={team || "unassigned"} className={`rounded-xl border p-4 ${team === "A" ? "border-emerald-200 bg-emerald-50" : team === "B" ? "border-indigo-200 bg-indigo-50" : "border-slate-200 bg-slate-50"}`}>
+                    <h3 className="mb-3 font-semibold">{team ? `ทีม ${team}` : "ยังไม่กำหนดทีม"} <span className="text-xs font-normal text-slate-500">{members.length} คน</span></h3>
+                    <div className="space-y-2">{members.map((player) => <div key={player.name} className="rounded-xl bg-white p-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="break-all text-sm font-medium">{player.name} {marks[player.name] && <span className="text-xs text-slate-400">• ล็อกทีม</span>}</span>
+                        {player.isReserve ? <span className="rounded-full bg-amber-50 px-2 py-1 text-xs text-amber-700">สำรอง</span> : player.role && <span className="rounded-full bg-slate-100 px-2 py-1 text-xs">{ROLE_LABEL[player.role]}</span>}
                       </div>
-                    </div>
-                  ))
-                )}
+                      {player.hero && !player.isReserve && <a href={`https://www.rov.in.th/hero/${encodeURIComponent(player.hero.slug)}`} target="_blank" rel="noreferrer" className="mt-2 block text-sm font-semibold text-emerald-700 hover:underline">{player.hero.name} <span className="text-xs font-normal text-slate-500">{player.hero.roles.join(" / ")} ↗</span></a>}
+                      {player.role && preferences[player.name]?.length > 0 && !preferences[player.name].includes(player.role) && <p className="mt-1 text-xs text-amber-700">ตำแหน่งที่เลือกชนกัน จึงจัดตำแหน่งว่างให้</p>}
+                    </div>)}</div>
+                  </div>;
+                })}
               </div>
-            </div>
-
-            <div className="rounded-2xl border bg-white p-5 shadow-sm">
-              <div className="mb-4 flex items-center justify-between">
-                <h2 className="text-base font-semibold text-slate-900">
-                  ผลการสุ่มทีม + ตำแหน่ง
-                </h2>
-
-                <button
-                  onClick={copyTeamAndRole}
-                  disabled={teamAWithRole.length === 0 && teamBWithRole.length === 0}
-                  className="rounded-xl border bg-white px-3 py-2 text-xs text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  Copy ทีม+role
-                </button>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border bg-gradient-to-b from-emerald-50 to-white p-4">
-                  <div className="mb-3 font-semibold text-slate-900">ทีม A</div>
-                  <div className="space-y-2">
-                    {teamAWithRole.length === 0 ? (
-                      <div className="rounded-xl border bg-white p-3 text-sm text-slate-500">
-                        ยังไม่มีผลลัพธ์
-                      </div>
-                    ) : (
-                      teamAWithRole.map((player, i) => (
-                        <div
-                          key={`roleA-${player.name}-${i}`}
-                          className="rounded-xl border bg-white px-3 py-3"
-                        >
-                          <div className="flex items-center justify-between gap-3">
-                            <div className="text-sm font-medium text-slate-900">
-                              {player.name}
-                            </div>
-                            {renderRoleBadge(player)}
-                          </div>
-                        </div>
-                      ))
-                    )}
-                  </div>
-                </div>
-
-                <div className="rounded-2xl border bg-gradient-to-b from-indigo-50 to-white p-4">
-                  <div className="mb-3 font-semibold text-slate-900">ทีม B</div>
-                  <div className="space-y-2">
-                    {teamBWithRole.length === 0 ? (
-                      <div className="rounded-xl border bg-white p-3 text-sm text-slate-500">
-                        ยังไม่มีผลลัพธ์
-                      </div>
-                    ) : (
-                      teamBWithRole.map((player, i) => (
-                        <div
-                          key={`roleB-${player.name}-${i}`}
-                          className="rounded-xl border bg-white px-3 py-3"
-                        >
-                          <div className="flex items-center justify-between gap-3">
-                            <div className="text-sm font-medium text-slate-900">
-                              {player.name}
-                            </div>
-                            {renderRoleBadge(player)}
-                          </div>
-                        </div>
-                      ))
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="rounded-2xl border bg-slate-50 p-4 text-sm text-slate-600">
-              <div className="font-medium text-slate-900">กติกาที่ใช้ตอนนี้</div>
-              <div className="mt-1">1 ทีม role ห้ามซ้ำ</div>
-              <div className="mt-1">มี role ได้สูงสุด 5 คนต่อทีม</div>
-              <div className="mt-1">คนที่เกินหรือแจก role ไม่ได้ จะเป็นสำรอง</div>
-              <div className="mt-1">
-                ระบบจะพยายามแจกตามตำแหน่งที่แต่ละคนเลือกก่อน
-              </div>
-            </div>
+            </section>
+            <section className="rounded-2xl border border-slate-200 bg-white p-5 text-sm shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-semibold">ฐานข้อมูลฮีโร่ • {heroes.length} ตัว</h2><button className={button} disabled={loadingHeroes} onClick={() => void loadHeroes()}>{loadingHeroes ? "กำลังโหลด…" : "โหลดข้อมูลอีกครั้ง"}</button></div>
+              <p role="status" className="mt-2 text-xs text-slate-500">{heroStatus}</p>
+              <a href={snapshot.source} target="_blank" rel="noreferrer" className="mt-2 inline-block text-emerald-700 underline">แหล่งข้อมูล: เว็บไซต์ทางการ RoV ↗</a>
+              <p className="mt-2 text-xs text-slate-500">สุ่มจากรายชื่อที่แหล่งข้อมูลเผยแพร่ ซึ่งอาจยังไม่รวมฮีโร่ใหม่ทุกตัว</p>
+              <details className="mt-3"><summary className="cursor-pointer text-slate-600">ดูรายชื่อฮีโร่ที่ใช้สุ่ม</summary><p className="mt-2 max-h-40 overflow-y-auto text-xs leading-6 text-slate-500">{heroes.map((hero) => hero.name).join(" · ")}</p></details>
+            </section>
+            <aside className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm leading-6 text-slate-600">
+              <h2 className="mb-2 font-semibold text-slate-900">กติกาการสุ่ม</h2>
+              <ul className="list-disc space-y-1 pl-5">
+                <li>มี 6 ประเภท รวม Support แต่ผู้เล่นหลักสูงสุด 5 คนต่อทีม คนที่เกินเป็นสำรอง</li>
+                <li>ตำแหน่งและฮีโร่ไม่ซ้ำภายในทีมเดียวกัน ฮีโร่อาจซ้ำข้ามทีมได้</li>
+                <li>พยายามจัดตำแหน่งตามที่เลือก ถ้าชนกันจะใช้ตำแหน่งที่ยังว่าง</li>
+                <li>สุ่มตัวอย่างเดียวจะใช้ตำแหน่งจากผลล่าสุด ถ้ายังไม่มีจะใช้ตำแหน่งที่เลือกไว้</li>
+                <li>ทีมที่ mark ไว้จะไม่ถูกย้าย แม้จำนวนคนสองทีมไม่เท่ากัน</li>
+              </ul>
+            </aside>
           </div>
         </div>
       </div>
-
-      <style jsx global>{`
-        @keyframes diceSpin {
-          0% {
-            transform: rotate(0deg) scale(1);
-          }
-          50% {
-            transform: rotate(180deg) scale(1.05);
-          }
-          100% {
-            transform: rotate(360deg) scale(1);
-          }
-        }
-
-        .dice-spin {
-          animation: diceSpin 1.6s ease-in-out infinite;
-          transform-origin: center;
-        }
-      `}</style>
-    </div>
+    </main>
   );
 }
